@@ -84,18 +84,20 @@ async function createConversationService(question) {
     throw error;
   }
 
+  const trimmedQuestion = question.trim();
+
   // Fetch the last 4 conversation rows for context
   const history = await getRecentConversationRows(4);
 
   // Insert the user's question into the database
   const [userQuestionRow] = await db.execute(
     "INSERT INTO conversations (content, role) VALUES (?, ?)",
-    [question, "user"],
+    [trimmedQuestion, "user"],
   );
 
   const { text, totalTokens } = await generateAssistantResponse({
     history,
-    question,
+    question: trimmedQuestion,
   });
 
   const [createAssistantMessageResult] = await db.execute(
