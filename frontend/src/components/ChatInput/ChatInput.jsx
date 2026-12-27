@@ -32,6 +32,8 @@ export default function ChatInput({ handleSendMessage, isLoading }) {
             type="submit"
             className={styles.submitBtn}
             disabled={isLoading}
+            aria-label="Send message"
+            title="Send message"
           >
             <ArrowUp size={18} />
           </button>
